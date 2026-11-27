@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fluent UI comparison</title></head>
+<body>
+  <h1>Fluent UI comparison</h1>
+  <ul>
+    <li>Picker: <a href="?case=picker&amp;build=base">before</a> / <a href="?case=picker&amp;build=picker">#37229</a>. Focus the combo, press ArrowDown, then Shift+Tab. Check which input has keyboard focus.</li>
+    <li>Surface attributes: <a href="?case=props&amp;build=base">before</a> / <a href="?case=props&amp;build=overlay">#37195</a>. Compare the reported DOM attributes and the browser console.</li>
+    <li>HTML-only surface: <a href="?case=html&amp;build=base">before</a> / <a href="?case=html&amp;build=overlay">#37195</a>. Compare an empty surface with a render error.</li>
+  </ul>
+  <main id="root"></main>
+  <p><output id="result"></output></p>
+  <script type="module">
+    const query = new URLSearchParams(location.search);
+    const selected = query.get('build');
+    if (['base', 'picker', 'overlay'].includes(selected)) {
+      document.title = `${query.get('case')} / ${selected}`;
+      await import(`./${selected}.js`);
+    }
+  </script>
+</body>
+</html>

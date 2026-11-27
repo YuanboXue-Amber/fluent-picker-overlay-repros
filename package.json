@@ -1,0 +1,21 @@
+{
+  "name": "fluent-picker-overlay-repros",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node demo.mjs",
+    "start": "node demo.mjs --serve"
+  },
+  "dependencies": {
+    "@fluentui/react-components": "9.75.3",
+    "@fluentui/react-portal": "9.8.18",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
